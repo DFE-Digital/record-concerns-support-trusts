@@ -36,7 +36,7 @@ describe('Team casework tests', () => {
 
             now = new Date();
 
-            email = Cypress.env(EnvUsername);
+            email = Cypress.expose(EnvUsername);
             name = email.split('@')[0];
             alternativeName = alternativeEmail.split('@')[0].split('.')[0];
 
@@ -118,7 +118,7 @@ describe('Team casework tests', () => {
                 cy.login();
                 cy.acceptCookies();
 
-                const ownerid = Cypress.env(EnvUsername);
+                const ownerid = Cypress.expose(EnvUsername);
 
                 //Check we have a team
                 caseApi.getTeamByTeam(ownerid).then((response) => {
@@ -141,7 +141,7 @@ describe('Team casework tests', () => {
                 });
 
                 // Ensure we have enough cases for the owner
-                caseApi.getOpenCasesForTeamByOwner(Cypress.env(EnvUsername)).then((response) => {
+                caseApi.getOpenCasesForTeamByOwner(Cypress.expose(EnvUsername)).then((response) => {
                     const currentCases = response.paging.recordCount;
                     const casesToCreate = 15 - currentCases;
 

@@ -16,7 +16,7 @@ export class AuthenticationComponent {
     }
 
     cacheAndSetCookie(username, password) {
-        cy.task('azureLogin', { url: Cypress.env('url'), username: username, password: password }).then((cookie) => {
+        cy.task('azureLogin', { url: Cypress.expose('url'), username: username, password: password }).then((cookie) => {
             this.globalCache.setItem(username, cookie);
             this.setCookie(cookie);
         });
