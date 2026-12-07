@@ -60,7 +60,7 @@ describe('Creating a non concerns case', () => {
         cy.excuteAccessibilityTests();
 
         Logger.log('Create a valid case division');
-        selectCaseDivisionPage.withCaseDivision('SFSO').continue();
+        selectCaseDivisionPage.withCaseDivision('Trust Regulation').continue();
 
         Logger.log('Populate territory');
         addTerritoryPage.withTerritory(territory).nextStep();
@@ -142,7 +142,7 @@ describe('Creating a non concerns case', () => {
             createCasePage.createCase().withTrustName(trustName).selectOption().confirmOption();
 
             Logger.log('Create a valid case division');
-            selectCaseDivisionPage.withCaseDivision('SFSO').continue();
+            selectCaseDivisionPage.withCaseDivision('Trust Regulation').continue();
 
             Logger.log('Populate territory');
             addTerritoryPage.withTerritory(territory).nextStep();
@@ -252,7 +252,7 @@ describe('Creating a non concerns case', () => {
                 Logger.log('Create a case');
                 createCasePage.createCase().withTrustName(trustName).selectOption().confirmOption();
 
-                selectCaseDivisionPage.withCaseDivision('SFSO').continue();
+                selectCaseDivisionPage.withCaseDivision('Trust Regulation').continue();
 
                 addTerritoryPage.withTerritory(territory).nextStep();
 
