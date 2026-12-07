@@ -78,7 +78,7 @@ describe('Creating a case for a city technology college', () => {
         Logger.log('Verify case details');
         caseManagementPage
             .hasTrustContain(ctcRequest.name)
-            .hasManagedBy('Trust Regulation', territory)
+            .hasManagedBy('SFSO', territory)
             .hasCaseOwner(name);
     });
 });

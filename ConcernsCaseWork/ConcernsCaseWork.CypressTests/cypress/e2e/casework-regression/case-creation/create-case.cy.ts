@@ -52,7 +52,7 @@ describe('Creating a case', () => {
         Logger.log('Check division details are correctly populated');
         createCaseSummary
             .hasTrustSummaryDetails('Ashton West End Primary Academy')
-            .hasManagedBy('Trust Regulation', '');
+            .hasManagedBy('SFSO', '');
 
         Logger.log('Check unpopulated territory throws validation error');
         addTerritoryPage.nextStep().hasValidationError('Select Trust Regulation Operational Delivery Division');
@@ -69,7 +69,7 @@ describe('Creating a case', () => {
         Logger.log('Check territory details are correctly populated');
         createCaseSummary
             .hasTrustSummaryDetails('Ashton West End Primary Academy')
-            .hasManagedBy('Trust Regulation', 'North - North East');
+            .hasManagedBy('SFSO', 'North - North East');
 
         Logger.log('You must select a case error');
         selectCaseTypePage.continue().hasValidationError('Select case type');
@@ -82,7 +82,7 @@ describe('Creating a case', () => {
 
         createCaseSummary
             .hasTrustSummaryDetails('Ashton West End Primary Academy')
-            .hasManagedBy('Trust Regulation', 'North - North East');
+            .hasManagedBy('SFSO', 'North - North East');
 
         Logger.log('Attempt to create an invalid concern');
         createConcernPage.addConcern();
@@ -106,7 +106,7 @@ describe('Creating a case', () => {
         Logger.log('Check Concern details are correctly populated');
         createCaseSummary
             .hasTrustSummaryDetails('Ashton West End Primary Academy')
-            .hasManagedBy('Trust Regulation', 'North - North East')
+            .hasManagedBy('SFSO', 'North - North East')
             .hasConcernType('Actual and/or projected deficit')
             .hasConcernRiskRating('Red Amber');
 
@@ -117,7 +117,7 @@ describe('Creating a case', () => {
 
         createCaseSummary
             .hasTrustSummaryDetails('Ashton West End Primary Academy')
-            .hasManagedBy('Trust Regulation', 'North - North East')
+            .hasManagedBy('SFSO', 'North - North East')
             .hasConcernType('Actual and/or projected deficit')
             .hasConcernRiskRating('Red Amber');
 
@@ -127,7 +127,7 @@ describe('Creating a case', () => {
         Logger.log('Check Trust, concern and risk to trust details are correctly populated');
         createCaseSummary
             .hasTrustSummaryDetails('Ashton West End Primary Academy')
-            .hasManagedBy('Trust Regulation', 'North - North East')
+            .hasManagedBy('SFSO', 'North - North East')
             .hasConcernType('Actual and/or projected deficit')
             .hasConcernRiskRating('Red Amber')
             .hasRiskToTrust('Red Plus');
@@ -135,7 +135,7 @@ describe('Creating a case', () => {
         Logger.log('Check Trust, concern, risk to trust details and territory are correctly populated');
         createCaseSummary
             .hasTrustSummaryDetails('Ashton West End Primary Academy')
-            .hasManagedBy('Trust Regulation', 'North - North East')
+            .hasManagedBy('SFSO', 'North - North East')
             .hasConcernType('Actual and/or projected deficit')
             .hasConcernRiskRating('Red Amber')
             .hasRiskToTrust('Red Plus');
@@ -235,7 +235,7 @@ describe('Creating a case', () => {
         Logger.log('Check Concern details are correctly populated');
         createCaseSummary
             .hasTrustSummaryDetails('Ashton West End Primary Academy')
-            .hasManagedBy('Trust Regulation', 'North - North East')
+            .hasManagedBy('SFSO', 'North - North East')
             .hasConcernRiskRating('Amber Green')
             .hasConcernType('Force majeure');
 
@@ -247,7 +247,7 @@ describe('Creating a case', () => {
         Logger.log('Check Trust, concern and risk to trust details are correctly populated');
         createCaseSummary
             .hasTrustSummaryDetails('Ashton West End Primary Academy')
-            .hasManagedBy('Trust Regulation', 'North - North East')
+            .hasManagedBy('SFSO', 'North - North East')
             .hasConcernType('Force majeure')
             .hasConcernRiskRating('Amber Green')
             .hasRiskToTrust('Red');
@@ -255,7 +255,7 @@ describe('Creating a case', () => {
         Logger.log('Check Trust, concern, risk to trust details and territory are correctly populated');
         createCaseSummary
             .hasTrustSummaryDetails('Ashton West End Primary Academy')
-            .hasManagedBy('Trust Regulation', 'North - North East')
+            .hasManagedBy('SFSO', 'North - North East')
             .hasConcernType('Force majeure')
             .hasConcernRiskRating('Amber Green')
             .hasRiskToTrust('Red');
@@ -268,7 +268,7 @@ describe('Creating a case', () => {
             .hasTrust('Ashton West End Primary Academy')
             .hasRiskToTrust('Red')
             .hasConcerns('Force majeure', ['Amber', 'Green'])
-            .hasManagedBy('Trust Regulation', 'North - North East')
+            .hasManagedBy('SFSO', 'North - North East')
             .hasIssue('This is an issue')
             .hasEmptyCurrentStatus()
             .hasEmptyCaseAim()
