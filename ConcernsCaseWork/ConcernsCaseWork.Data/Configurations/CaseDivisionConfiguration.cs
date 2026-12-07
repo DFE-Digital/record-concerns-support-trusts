@@ -17,7 +17,7 @@ public class CaseDivisionConfiguration : IEntityTypeConfiguration<CaseDivision>
 		builder.HasData(
 			new CaseDivision
 			{
-				Id = Division.SFSO,
+				Id = Division.TrustRegulation,
 				Name = "Trust Regulation",
 				CreatedAt = new DateTime(2023, 9, 27),
 				UpdatedAt = new DateTime(2023, 9, 27)
