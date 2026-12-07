@@ -47,7 +47,7 @@ describe('Creating a case', () => {
         cy.excuteAccessibilityTests();
 
         Logger.log('Create a valid case division');
-        selectCaseDivisionPage.withCaseDivision('Trust Regulation').continue();
+        selectCaseDivisionPage.withCaseDivision('TrustRegulation').continue();
 
         Logger.log('Check division details are correctly populated');
         createCaseSummary
@@ -212,7 +212,7 @@ describe('Creating a case', () => {
         createCaseSummary.hasTrustSummaryDetails('Ashton West End Primary Academy');
 
         Logger.log('Create a valid case division');
-        selectCaseDivisionPage.withCaseDivision('Trust Regulation').continue();
+        selectCaseDivisionPage.withCaseDivision('TrustRegulation').continue();
 
         Logger.log('Populate territory');
         addTerritoryPage.withTerritory('North - North East').nextStep();
@@ -294,7 +294,7 @@ describe('Creating a case', () => {
         createCasePage.createCase().withTrustName('Ashton West End Primary Academy').selectOption().confirmOption();
 
         Logger.log('Create a valid case division');
-        selectCaseDivisionPage.withCaseDivision('Trust Regulation').continue();
+        selectCaseDivisionPage.withCaseDivision('TrustRegulation').continue();
 
         Logger.log('Populate territory');
         addTerritoryPage.withTerritory('North - North East').nextStep();
