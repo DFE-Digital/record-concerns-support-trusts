@@ -4,7 +4,7 @@ import { getUkLocalDate, getUkLocalDateFormatted } from 'cypress/support/formatD
 
 export class CaseBuilder {
     public static buildOpenCase(): CreateCaseRequest {
-        const createdbyUserName = Cypress.env(EnvUsername);
+        const createdbyUserName = Cypress.expose(EnvUsername);
         const result = this.buildOpenCaseWithCreatedBy(createdbyUserName);
         return result;
     }
@@ -42,7 +42,7 @@ export class CaseBuilder {
 
     public static buildOpenCaseMinimumCriteria(): CreateCaseRequest {
         const currentDate = getUkLocalDateFormatted();
-        const createdbyUserName = Cypress.env(EnvUsername);
+        const createdbyUserName = Cypress.expose(EnvUsername);
 
         const result: CreateCaseRequest = {
             createdAt: currentDate,

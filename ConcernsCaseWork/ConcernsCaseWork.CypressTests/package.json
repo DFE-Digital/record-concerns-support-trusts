@@ -5,7 +5,7 @@
     "main": "index.js",
     "scripts": {
         "cy:open": "cypress open --browser edge",
-        "cy:run": "npm run clean:reports && cypress run --browser edge",
+        "cy:run": "cypress run --browser edge",
         "cy:zap": "npm run clean:reports && cypress run --browser electron",
         "clean:reports": "rm -rf cypress/reports/mocha/*.json",
         "combine:reports": "mochawesome-merge  cypress/reports/mocha/*.json> mochareports/report.json",
@@ -29,9 +29,9 @@
         "@types/luxon": "3.6.2",
         "@typescript-eslint/parser": "8.54.0",
         "axe-core": "4.11.4",
-        "cypress": "15.9.0",
+        "cypress": "16.3.0",
         "cypress-axe": "1.7.0",
-        "cypress-localstorage-commands": "2.2.8",
+        "cypress-localstorage-commands": "2.3.1",
         "cypress-multi-reporters": "2.0.5",
         "eslint": "9.39.2",
         "eslint-plugin-cypress": "4.3.0",
@@ -44,5 +44,10 @@
         "puppeteer": "24.36.1",
         "typescript": "5.9.3",
         "zaproxy": "2.0.0-rc.5"
+    },
+    "overrides": {
+        "cypress-axe": {
+            "cypress": "$cypress"
+        }
     }
 }
