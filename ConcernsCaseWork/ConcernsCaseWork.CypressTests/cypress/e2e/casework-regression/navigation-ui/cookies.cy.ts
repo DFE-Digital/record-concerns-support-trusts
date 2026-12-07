@@ -56,8 +56,6 @@ describe('Testing cookies on the site', () => {
     function hasCookieValue(cookieValue: string) {
         Logger.log(`Should set the consent cookie to ${cookieValue}`);
 
-        cy.getCookie('.ConcernsCasework.Consent').then((cookie) => {
-            expect(cookie?.value).to.equal(cookieValue);
-        });
+        cy.getCookie('.ConcernsCasework.Consent').should('have.property', 'value', cookieValue);
     }
 });
