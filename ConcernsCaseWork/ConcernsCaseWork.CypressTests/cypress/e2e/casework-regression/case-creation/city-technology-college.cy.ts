@@ -28,7 +28,7 @@ describe('Creating a case for a city technology college', () => {
         cy.login();
         cy.acceptCookies();
         now = new Date();
-        email = Cypress.env(EnvUsername);
+        email = Cypress.expose(EnvUsername);
         var x = email.split('@')[0];
         if (x.includes('.')) {
             name = x.replace('.', ' ');

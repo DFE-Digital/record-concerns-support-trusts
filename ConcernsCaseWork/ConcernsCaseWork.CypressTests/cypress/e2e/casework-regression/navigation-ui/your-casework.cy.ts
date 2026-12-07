@@ -50,7 +50,7 @@ describe('Your casework tests', () => {
             cy.acceptCookies();
 
             // Ensure we have enough cases
-            caseApi.getOpenCasesByOwner(Cypress.env(EnvUsername)).then((response) => {
+            caseApi.getOpenCasesByOwner(Cypress.expose(EnvUsername)).then((response) => {
                 const currentCases = response.paging.recordCount;
                 const casesToCreate = 15 - currentCases;
 

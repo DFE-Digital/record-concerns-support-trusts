@@ -44,7 +44,7 @@ describe('Creating a non concerns case', () => {
     beforeEach(() => {
         cy.login();
         cy.acceptCookies();
-        email = Cypress.env(EnvUsername);
+        email = Cypress.expose(EnvUsername);
         name = email.split('@')[0];
         now = new Date();
     });

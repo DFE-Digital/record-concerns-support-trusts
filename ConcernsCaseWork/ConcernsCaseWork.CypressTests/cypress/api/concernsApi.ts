@@ -5,24 +5,20 @@ import { CreateConcernOptions, GetConcernResponse, ResponseWrapper } from './api
 
 class ConcernsApi extends ApiBase {
     public get(caseId: number): Cypress.Chainable<Array<GetConcernResponse>> {
-        return cy
-            .request<ResponseWrapper<Array<GetConcernResponse>>>({
-                method: 'GET',
-                url: Cypress.env(EnvApi) + `/v2/concerns-records/case/urn/${caseId}`,
-                headers: this.getHeaders(),
-            })
-            .then((response) => {
-                return response.body.data;
-            });
+        return this.request<ResponseWrapper<Array<GetConcernResponse>>>({
+            method: 'GET',
+            url: Cypress.expose(EnvApi) + `/v2/concerns-records/case/urn/${caseId}`,
+        }).then((response) => {
+            return response.body.data;
+        });
     }
 
     public post(caseId: number, options?: CreateConcernOptions): Cypress.Chainable {
         const currentDate = getUkLocalDateFormatted();
 
-        return cy.request({
+        return this.request({
             method: 'POST',
-            url: Cypress.env(EnvApi) + '/v2/concerns-records/',
-            headers: this.getHeaders(),
+            url: Cypress.expose(EnvApi) + '/v2/concerns-records/',
             body: {
                 createdAt: currentDate,
                 reviewAt: currentDate,
