@@ -61,7 +61,7 @@ describe('Creating a case for a city technology college', () => {
         createCasePage.createCase().withTrustName(ctcRequest.name).selectOption().confirmOption();
 
         Logger.log('Create a valid case division');
-        selectCaseDivisionPage.withCaseDivision('Trust Regulation').continue();
+        selectCaseDivisionPage.withCaseDivision('SFSO').continue();
 
         Logger.log('Populate territory');
         addTerritoryPage.withTerritory(territory).nextStep();

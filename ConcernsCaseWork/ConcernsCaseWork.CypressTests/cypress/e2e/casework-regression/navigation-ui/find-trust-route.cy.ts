@@ -82,7 +82,7 @@ describe('User interactions via Find Trust route', () => {
             createCaseSummary.hasTrustSummaryDetails(trustName);
 
             Logger.log('Create a valid case division');
-            selectCaseDivisionPage.withCaseDivision('Trust Regulation').continue();
+            selectCaseDivisionPage.withCaseDivision('SFSO').continue();
 
             createCaseSummary.hasTrustSummaryDetails(trustName).hasManagedBy('Trust Regulation', '');
 

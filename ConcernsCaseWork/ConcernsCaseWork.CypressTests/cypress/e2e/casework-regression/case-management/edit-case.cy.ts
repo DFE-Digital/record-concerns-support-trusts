@@ -44,7 +44,7 @@ describe('Editing a case', () => {
         createCasePage.createCase().withTrustName('Ashton West End Primary Academy').selectOption().confirmOption();
 
         Logger.log('Create a valid case division');
-        selectCaseDivisionPage.withCaseDivision('Trust Regulation').continue();
+        selectCaseDivisionPage.withCaseDivision('SFSO').continue();
 
         Logger.log('Populate territory');
         addTerritoryPage.withTerritory('North - North East').nextStep();
