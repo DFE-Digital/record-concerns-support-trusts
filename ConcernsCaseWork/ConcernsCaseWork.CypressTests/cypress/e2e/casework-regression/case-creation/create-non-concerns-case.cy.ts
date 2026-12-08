@@ -78,7 +78,7 @@ describe('Creating a non concerns case', () => {
         addConcernDetailsPage.createCase();
 
         Logger.log('Verify case details');
-        caseManagementPage.hasTrust(trustName).hasManagedBy('SFSO', territory).hasCaseOwner(name);
+        caseManagementPage.hasTrust(trustName).hasManagedBy('Trust Regulation', territory).hasCaseOwner(name);
 
         Logger.log('Ensure we cannot see the narritive fields');
         caseManagementPage.hasNoCaseNarritiveFields();
