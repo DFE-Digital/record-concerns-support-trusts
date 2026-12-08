@@ -60,7 +60,7 @@ describe('Creating a non concerns case', () => {
         cy.excuteAccessibilityTests();
 
         Logger.log('Create a valid case division');
-        selectCaseDivisionPage.withCaseDivision('TrustRegulation').continue();
+        selectCaseDivisionPage.withCaseDivision('SFSO').continue();
 
         Logger.log('Populate territory');
         addTerritoryPage.withTerritory(territory).nextStep();
@@ -78,7 +78,7 @@ describe('Creating a non concerns case', () => {
         addConcernDetailsPage.createCase();
 
         Logger.log('Verify case details');
-        caseManagementPage.hasTrust(trustName).hasManagedBy('TrustRegulation', territory).hasCaseOwner(name);
+        caseManagementPage.hasTrust(trustName).hasManagedBy('SFSO', territory).hasCaseOwner(name);
 
         Logger.log('Ensure we cannot see the narritive fields');
         caseManagementPage.hasNoCaseNarritiveFields();
@@ -142,7 +142,7 @@ describe('Creating a non concerns case', () => {
             createCasePage.createCase().withTrustName(trustName).selectOption().confirmOption();
 
             Logger.log('Create a valid case division');
-            selectCaseDivisionPage.withCaseDivision('TrustRegulation').continue();
+            selectCaseDivisionPage.withCaseDivision('SFSO').continue();
 
             Logger.log('Populate territory');
             addTerritoryPage.withTerritory(territory).nextStep();
@@ -252,7 +252,7 @@ describe('Creating a non concerns case', () => {
                 Logger.log('Create a case');
                 createCasePage.createCase().withTrustName(trustName).selectOption().confirmOption();
 
-                selectCaseDivisionPage.withCaseDivision('TrustRegulation').continue();
+                selectCaseDivisionPage.withCaseDivision('SFSO').continue();
 
                 addTerritoryPage.withTerritory(territory).nextStep();
 
