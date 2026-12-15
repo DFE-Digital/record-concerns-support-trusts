@@ -21,7 +21,7 @@ describe('Testing reassigning cases', () => {
             caseId = caseResponse.urn;
         });
 
-        email = Cypress.env(EnvUsername);
+        email = Cypress.expose(EnvUsername);
         name = email.split('@')[0];
     });
 

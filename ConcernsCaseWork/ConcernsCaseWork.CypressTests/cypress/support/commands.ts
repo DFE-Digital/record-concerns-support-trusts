@@ -42,9 +42,10 @@ Cypress.Commands.add('loginWithCredentials', () => {
     cy.clearLocalStorage();
 
     // Used for prod as we cannot override login
-    const username = Cypress.env('username');
-    const password = Cypress.env('password');
-    new AuthenticationComponent().login(username, password);
+    const username = Cypress.expose('username');
+    cy.env(['password']).then(({ password }) => {
+        new AuthenticationComponent().login(username, password);
+    });
 
     cy.visit('/');
 });

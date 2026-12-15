@@ -58,7 +58,7 @@ module.exports = (on, config) => {
 
     config.baseUrl = config.env.url;
 
-    // Username for case-owner assertions (Cypress.env('username')):
+    // Username for case-owner assertions (Cypress.expose('username')):
     // - E2E_USERNAME set (pipeline or env): use it.
     // - Otherwise, if not running against localhost, assume pipeline E2E and use the service account.
     // - Otherwise use cypress.env.json "username" (e.g. "cypress") for local runs.
@@ -71,6 +71,15 @@ module.exports = (on, config) => {
         config.env.username = process.env.E2E_USERNAME;
     } else if (!isLocal) {
         config.env.username = pipelineE2eUsername;
+    }
+
+    // Non-sensitive values are read in tests with Cypress.expose(); CYPRESS_* variables and
+    // cypress.env.json only populate env, so copy them across. Secrets stay in env (cy.env()).
+    config.expose = config.expose || {};
+    for (const key of ['url', 'api', 'username']) {
+        if (config.env[key] !== undefined) {
+            config.expose[key] = config.env[key];
+        }
     }
 
     return config;

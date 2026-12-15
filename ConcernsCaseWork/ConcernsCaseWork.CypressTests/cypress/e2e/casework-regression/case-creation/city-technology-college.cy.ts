@@ -28,7 +28,7 @@ describe('Creating a case for a city technology college', () => {
         cy.login();
         cy.acceptCookies();
         now = new Date();
-        email = Cypress.env(EnvUsername);
+        email = Cypress.expose(EnvUsername);
         var x = email.split('@')[0];
         if (x.includes('.')) {
             name = x.replace('.', ' ');
@@ -76,6 +76,9 @@ describe('Creating a case for a city technology college', () => {
         addConcernDetailsPage.createCase();
 
         Logger.log('Verify case details');
-        caseManagementPage.hasTrustContain(ctcRequest.name).hasManagedBy('SFSO', territory).hasCaseOwner(name);
+        caseManagementPage
+            .hasTrustContain(ctcRequest.name)
+            .hasManagedBy('Trust Regulation', 'North - North East')
+            .hasCaseOwner(name);
     });
 });

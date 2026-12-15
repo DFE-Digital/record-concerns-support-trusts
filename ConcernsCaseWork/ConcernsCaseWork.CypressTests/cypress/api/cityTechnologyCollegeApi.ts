@@ -10,29 +10,23 @@ import { CaseBuilder } from './caseBuilder';
 
 class CityTechnologyCollegeApi extends ApiBase {
     public post(request: CreateCityTechnologyCollegeRequest): Cypress.Chainable<CreateCityTechnologyCollegeResponse> {
-        return cy
-            .request<CreateCityTechnologyCollegeResponse>({
-                method: 'POST',
-                url: Cypress.env(EnvApi) + '/v2/citytechnologycolleges/',
-                headers: this.getHeaders(),
-                body: request,
-            })
-            .then((response) => {
-                return response.body;
-            });
+        return this.request<CreateCityTechnologyCollegeResponse>({
+            method: 'POST',
+            url: Cypress.expose(EnvApi) + '/v2/citytechnologycolleges/',
+            body: request,
+        }).then((response) => {
+            return response.body;
+        });
     }
 
     public get(ukprn: string): Cypress.Chainable<GetCityTechnologyCollegeResponse> {
-        return cy
-            .request<GetCityTechnologyCollegeResponse>({
-                method: 'GET',
-                url: Cypress.env(EnvApi) + `/v2/citytechnologycolleges/ukprn/${ukprn}`,
-                failOnStatusCode: false,
-                headers: this.getHeaders(),
-            })
-            .then((response) => {
-                return response.body;
-            });
+        return this.request<GetCityTechnologyCollegeResponse>({
+            method: 'GET',
+            url: Cypress.expose(EnvApi) + `/v2/citytechnologycolleges/ukprn/${ukprn}`,
+            failOnStatusCode: false,
+        }).then((response) => {
+            return response.body;
+        });
     }
 }
 
