@@ -38,7 +38,7 @@ services:
       - dev
 
   redis:
-    image: redis:7@sha256:e9b2e45ecd47fbb69b877cf8d045d5cccaaaed52524b6e098b4abe8212994f73
+    image: redis:7@sha256:19f8c410eb398a34e767a57c9fd37cb9fb6e8c7b34439db8e8b856d861c10669
     command: redis-server --requirepass password
     ports:
       - 6379:6379
